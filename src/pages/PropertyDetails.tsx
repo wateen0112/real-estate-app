@@ -5,7 +5,7 @@ import { supabase } from '../services/supabaseClient';
 import Layout from '../components/layout/Layout';
 import Loading from '../components/common/Loading';
 import Button from '../components/common/Button';
-import { ArrowRight, Facebook, Twitter, Instagram, Link as LinkIcon, Check, Copy, MapPin } from 'lucide-react';
+import { ArrowRight, Facebook, Instagram, Link as LinkIcon, Check, MapPin } from 'lucide-react';
 import PropertyCard from '../components/properties/PropertyCard';
 
 const PropertyDetails: React.FC = () => {

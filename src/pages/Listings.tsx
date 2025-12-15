@@ -16,6 +16,8 @@ const Listings: React.FC = () => {
         max_price: '',
         region: '',
         min_rooms: '',
+        type: '',
+        listing_type: ''
     });
     const [showRegionList, setShowRegionList] = useState(false);
     const [showFilters, setShowFilters] = useState(false);

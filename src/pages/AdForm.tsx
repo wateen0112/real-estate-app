@@ -51,8 +51,9 @@ const AdForm: React.FC = () => {
         if (!e.target.files || e.target.files.length === 0) return;
         setUploading(true);
         const file = e.target.files[0];
-        const filePath = `ads/${Math.random()}.${file.name.split('.').pop()}`;
-        const { error } = await supabase.storage.from('ad-images').upload(filePath, file);
+        const resizedFile = await resizeImage(file, 0.3);
+        const filePath = `ads/${Math.random()}.${resizedFile.name.split('.').pop()}`;
+        const { error } = await supabase.storage.from('ad-images').upload(filePath, resizedFile);
         if (!error) {
             const { data } = supabase.storage.from('ad-images').getPublicUrl(filePath);
             setFormData({ ...formData, image_url: data.publicUrl });
